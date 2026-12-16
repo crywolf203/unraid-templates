@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>MikroTik-Manager</Name>
+  <Repository>ghcr.io/crywolf203/mikrotik-manager-unraid:latest</Repository>
+  <Registry>https://github.com/crywolf203/mikrotik-manager-unraid/pkgs/container/mikrotik-manager-unraid</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/crywolf203/mikrotik-manager-unraid/issues</Support>
+  <Project>https://github.com/2GT-Media-Group-LLC/mikrotik-manager</Project>
+  <Overview>Manage RouterOS devices from one HTTPS dashboard. This unofficial image includes all databases. Enter the full HTTPS origin matching your server and WebUI port. Use a new appdata folder and change admin/admin immediately.</Overview>
+  <Category>Network:Management</Category>
+  <WebUI>https://[IP]:[PORT:443]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/templates/mikrotik-manager.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/main/frontend/public/favicon.svg</Icon>
+  <ExtraParams>--stop-timeout=45</ExtraParams>
+  <Config Name="WebUI HTTPS" Target="443" Default="19443" Mode="tcp" Description="Choose a free TCP port and match it in Browser origin." Type="Port" Display="always" Required="true" Mask="false">19443</Config>
+  <Config Name="Browser origin" Target="CORS_ORIGIN" Default="" Mode="" Description="Enter https://YOUR-SERVER-IP:19443 without a trailing slash." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/mikrotik-manager-aio" Mode="rw" Description="Dedicated persistent folder. Keep it on one pool." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mikrotik-manager-aio</Config>
+  <Config Name="NetFlow UDP" Target="2055" Default="12056" Mode="udp" Description="Optional flow receiver. Remove this mapping if unused." Type="Port" Display="advanced" Required="false" Mask="false">12056</Config>
+</Container>
