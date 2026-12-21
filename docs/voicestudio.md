@@ -1,5 +1,7 @@
 # VoiceStudio for Unraid
 
+This is an unofficial, community-maintained Unraid integration. It uses the official VoiceStudio Docker images. VoiceStudio and its developers do not maintain or endorse these templates. The icon is from the [upstream project](https://github.com/debpalash/VoiceStudio/blob/main/docs/logo.png).
+
 Run [VoiceStudio](https://github.com/debpalash/VoiceStudio) on your Unraid server for local text-to-speech, voice design, consent-based voice cloning, transcription, dubbing and audiobook workflows. The browser interface and inference backend are bundled in the official image. Models download on demand and are stored with application data.
 
 This package uses upstream GHCR images directly. No custom application build or additional database containers are required. The app is AGPL-3.0; model weights and voices have separate licenses. Check the model license before commercial use and obtain permission before cloning anyone's voice.
