@@ -84,4 +84,6 @@
   <Config Name="Legacy Deemix API URL" Target="DEEMIX_API_URL" Default="" Mode="" Description="Legacy/API-only Deemix API URL. Only used when Download Client is deemix_api. Not used by recommended Deemix Direct mode." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Legacy Deemix Download Path In Container" Target="DEEMIX_DOWNLOAD_PATH" Default="/deemix-downloads" Mode="" Description="Legacy/API-only container path where an external Deemix API/WebUI container writes completed downloads. Only used when Download Client is deemix_api." Type="Variable" Display="advanced" Required="false" Mask="false">/deemix-downloads</Config>
   <Config Name="Legacy Deemix Downloads" Target="/deemix-downloads" Default="" Mode="rw" Description="Legacy/API-only host path for external Deemix API downloads. Not needed for Deemix Direct." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
+  <Date>2026-12-21</Date>
 </Container>
