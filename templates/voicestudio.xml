@@ -8,11 +8,11 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/crywolf203/unraid-templates/issues</Support>
   <Project>https://github.com/debpalash/VoiceStudio</Project>
-  <Overview>Local AI voice generation, voice design, consent-based cloning, transcription and dubbing. NVIDIA deployment. Set a long random API key before starting.</Overview>
+  <Overview>Unofficial community-maintained Unraid template. Uses the official upstream VoiceStudio image. Local AI voice generation, voice design, consent-based cloning, transcription and dubbing. NVIDIA deployment. Set a long random API key before starting.</Overview>
   <Category>MediaApp:Other Tools:</Category>
   <WebUI>http://[IP]:[PORT:3900]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/templates/voicestudio.xml</TemplateURL>
-  <Icon />
+  <Icon>https://raw.githubusercontent.com/debpalash/VoiceStudio/main/docs/logo.png</Icon>
   <ExtraParams>--runtime=nvidia</ExtraParams>
   <PostArgs />
   <CPUset />
