@@ -42,4 +42,6 @@
   <Config Name="WEBKIT_DISABLE_DMABUF_RENDERER" Target="WEBKIT_DISABLE_DMABUF_RENDERER" Default="1" Mode="" Description="Disable WebKit DMABUF renderer to avoid black screen issues." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="WEBKIT_DISABLE_COMPOSITING_MODE" Target="WEBKIT_DISABLE_COMPOSITING_MODE" Default="1" Mode="" Description="Disable WebKit compositing mode to avoid black screen issues." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
   <Config Name="NO_AT_BRIDGE" Target="NO_AT_BRIDGE" Default="1" Mode="" Description="Disable accessibility bridge warnings." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
+  <Date>2026-12-21</Date>
 </Container>
