@@ -7,13 +7,12 @@
 <p align="center"><strong>Unofficial, community-maintained Unraid templates for local AI voice tools.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/debpalash/VoiceStudio/blob/main/LICENSE"><img alt="Upstream license AGPL-3.0" src="https://img.shields.io/badge/Upstream%20license-AGPL--3.0-blue?style=for-the-badge"></a>
-  <a href="https://hub.docker.com/r/palashdeb/omnivoice-studio"><img alt="Docker Hub pulls" src="https://img.shields.io/docker/pulls/palashdeb/omnivoice-studio?style=for-the-badge&logo=docker"></a>
-  <a href="https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio"><img alt="GHCR stable" src="https://img.shields.io/badge/GHCR-stable-2496ed?style=for-the-badge&logo=github"></a>
+  <a href="../LICENSE"><img alt="Template license MIT" src="https://img.shields.io/badge/Template%20license-MIT-blue?style=for-the-badge"></a>
+  <a href="https://github.com/crywolf203/unraid-templates/commits/main/voicestudio/"><img alt="README history" src="https://img.shields.io/badge/README-history-555?style=for-the-badge&logo=github"></a>
   <img alt="README visits" src="https://visitor-badge.laobi.icu/badge?page_id=crywolf203.unraid-templates.voicestudio&left_color=555&right_color=blue">
 </p>
 
-The visit badge uses a third-party counter for badge loads. Docker pulls refer to the upstream Docker Hub mirror. GHCR does not expose an equivalent public pull counter through this badge.
+The visit badge uses a third-party counter for this README's badge loads. These templates pull the upstream image directly. There is no separate published Unraid image or independent container pull count. A dedicated image would be needed to track its own pulls.
 
 ## About
 
