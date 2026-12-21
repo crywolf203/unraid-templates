@@ -61,6 +61,7 @@ These templates are intended to make installation easier for other Unraid users 
 
 | App | Description | Template | Guide / Project | Upstream Project / Image |
 |---|---|---|---|---|
+| HuggingFace Model Downloader | Browser-based downloader and cache manager for Hugging Face models and datasets, including GGUF filtering, resumable downloads, gated repositories and plain-file exports. | [`templates/huggingface-model-downloader.xml`](templates/huggingface-model-downloader.xml) | [`docs/huggingface-model-downloader.md`](docs/huggingface-model-downloader.md) | [`bodaay/HuggingFaceModelDownloader`](https://github.com/bodaay/HuggingFaceModelDownloader) / [`ghcr.io/bodaay/huggingfacemodeldownloader`](https://github.com/bodaay/HuggingFaceModelDownloader/pkgs/container/huggingfacemodeldownloader) |
 | AMA-Unraid | Unraid-focused Automated Music Archiver fork with embedded Bambanah Deemix Direct, synced lyrics fallback, ReplayGain, Plex/Roon metadata cleanup, high-quality album art, optional MusicBrainz enrichment, and optional Lidarr/Plex integration. | [`templates/ama-unraid.xml`](templates/ama-unraid.xml) | [`crywolf203/ama-unraid`](https://github.com/crywolf203/ama-unraid) | [`ghcr.io/crywolf203/ama-unraid:latest`](https://github.com/crywolf203/ama-unraid/pkgs/container/ama-unraid) |
 | LRCGET | Browser-accessible Unraid wrapper for LRCGET, a tool for downloading synced `.lrc` lyrics for offline music libraries. Includes WebUI audio support with `WEB_AUDIO=1`. | [`templates/lrcget.xml`](templates/lrcget.xml) | See the container README | [`tranxuanthang/lrcget`](https://github.com/tranxuanthang/lrcget) / [`crywolf203/lrcget-unraid`](https://github.com/crywolf203/lrcget-unraid) |
 | MikroTik Manager | Single-container RouterOS dashboard. The optional upstream beta supports read-only SwOS monitoring over SNMP. | [Template](templates/mikrotik-manager.xml) | [Install guide](https://github.com/crywolf203/mikrotik-manager-unraid#install-on-unraid) | [2GT Media Group](https://github.com/2GT-Media-Group-LLC/mikrotik-manager) / [crywolf203](https://github.com/crywolf203/mikrotik-manager-unraid) |
@@ -162,12 +163,14 @@ unraid-templates/
 ├── iptvboss-icon.png
 ├── tandem-icon.png
 ├── docs/
+│   ├── huggingface-model-downloader.md
 │   ├── imessage-archive.md
 │   ├── iptvboss.md
 │   ├── pylrcget.md
 │   └── tandem.md
 └── templates/
     ├── ama-unraid.xml
+    ├── huggingface-model-downloader.xml
     ├── imessage-archive.xml
     ├── lrcget.xml
     ├── mikrotik-manager.xml
@@ -208,6 +211,7 @@ The `docs/` folder contains app-specific Unraid setup notes when the XML templat
 Current guides:
 
 ```text
+docs/huggingface-model-downloader.md
 docs/iptvboss.md
 docs/pylrcget.md
 docs/tandem.md
