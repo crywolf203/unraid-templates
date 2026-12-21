@@ -117,6 +117,8 @@ Select the desired template from the template dropdown.
 
 ## Update Tracking in Unraid
 
+Each template includes a `Date` and `Changes` entry. `Date` records the last meaningful template metadata change, and `Changes` describes it. Update both when changing the template. These fields do not track upstream Docker image publication times. Community Applications controls how and whether dates are displayed. Check the image registry for its publication time and Unraid's Docker tab for image updates.
+
 Templates in this repository are designed to keep Unraid update behavior clear and predictable.
 
 For container image updates:
