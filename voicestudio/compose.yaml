@@ -1,0 +1,13 @@
+services:
+  voicestudio:
+    image: ghcr.io/debpalash/voicestudio:stable
+    container_name: voicestudio
+    restart: unless-stopped
+    ports:
+      - "${VOICESTUDIO_PORT:-3900}:3900"
+    environment:
+      OMNIVOICE_API_KEY: "${OMNIVOICE_API_KEY:?Set a unique random API key in .env}"
+      OMNIVOICE_DATA_DIR: /app/omnivoice_data
+      OMNIVOICE_ANALYTICS_DISABLED: "1"
+    volumes:
+      - "${VOICESTUDIO_DATA:-/mnt/user/appdata/voicestudio}:/app/omnivoice_data"
