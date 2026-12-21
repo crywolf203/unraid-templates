@@ -23,4 +23,6 @@
   <Config Name="HTTP Proxy" Target="HTTP_PROXY" Default="" Mode="" Description="Optional HTTP proxy URL." Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="HTTPS Proxy" Target="HTTPS_PROXY" Default="" Mode="" Description="Optional HTTPS proxy URL." Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="Proxy Bypass" Target="NO_PROXY" Default="localhost,127.0.0.1" Mode="" Description="Optional comma-separated hosts, domains or networks that bypass the proxy." Type="Variable" Display="advanced" Required="false" Mask="false">localhost,127.0.0.1</Config>
+  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
+  <Date>2026-12-21</Date>
 </Container>
