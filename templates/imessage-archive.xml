@@ -38,4 +38,6 @@
   <Config Name="Conversation part size" Target="LIBRARY_CHUNK_MESSAGES" Default="300" Description="Messages per viewer/PDF part; smaller parts reduce browser and PDF memory use." Type="Variable" Display="advanced" Required="false" Mask="false">300</Config>
   <Config Name="Image workers" Target="PDF_IMAGE_WORKERS" Default="2" Description="Concurrent PDF image conversions. Higher values need more RAM." Type="Variable" Display="advanced" Required="false" Mask="false">2</Config>
   <Config Name="PDF part timeout" Target="PDF_TIMEOUT_SECONDS" Default="900" Description="Maximum seconds per Chromium render; successful parts are resumable." Type="Variable" Display="advanced" Required="false" Mask="false">900</Config>
+  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
+  <Date>2026-12-21</Date>
 </Container>
