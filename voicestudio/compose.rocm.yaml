@@ -1,0 +1,6 @@
+services:
+  voicestudio:
+    image: ghcr.io/debpalash/voicestudio:stable-rocm
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
