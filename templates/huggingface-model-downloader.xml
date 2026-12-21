@@ -13,7 +13,7 @@
   <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/templates/huggingface-model-downloader.xml</TemplateURL>
-  <Icon>https://huggingface.co/front/assets/huggingface_logo-noborder.svg</Icon>
+  <Icon>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/images/huggingface-model-downloader-icon.svg</Icon>
   <PostArgs>serve --port 8080 --export-dir /exports</PostArgs>
   <Config Name="WebUI" Target="8080" Default="18080" Mode="tcp" Description="Browser interface for analyzing, downloading and managing models." Type="Port" Display="always" Required="true" Mask="false">18080</Config>
   <Config Name="Hugging Face Cache" Target="/home/hfdownloader/.cache/huggingface" Default="/mnt/ai_models/huggingface" Mode="rw" Description="Persistent standard Hugging Face cache plus the human-readable models view. Back this folder up if desired." Type="Path" Display="always" Required="true" Mask="false">/mnt/ai_models/huggingface</Config>
