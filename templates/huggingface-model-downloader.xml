@@ -10,7 +10,7 @@
   <Project>https://github.com/bodaay/HuggingFaceModelDownloader</Project>
   <Overview>Download, analyze, organize, verify and export AI models or datasets from Hugging Face through a browser. Supports GGUF quantization filtering, resumable downloads, gated repositories, the standard Hugging Face cache layout and plain-file exports.</Overview>
   <Requires>The upstream image runs as UID 1000. Ensure both host folders are writable by UID 1000. Accept gated-model licenses on Hugging Face before downloading them. Keep this WebUI on a trusted LAN unless you add authentication or a properly secured reverse proxy.</Requires>
-  <Category>Tools:Utilities Other:AI</Category>
+  <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/templates/huggingface-model-downloader.xml</TemplateURL>
   <Icon>https://huggingface.co/front/assets/huggingface_logo-noborder.svg</Icon>
