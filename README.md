@@ -61,7 +61,7 @@ These templates are intended to make installation easier for other Unraid users 
 
 | App | Description | Template | Guide / Project | Upstream Project / Image |
 |---|---|---|---|---|
-| VoiceStudio (unofficial) | Local AI voice generation, transcription and dubbing with NVIDIA, CPU and AMD ROCm variants. | [NVIDIA](templates/voicestudio.xml) · [CPU](templates/voicestudio-cpu.xml) · [ROCm](templates/voicestudio-rocm.xml) | [Install guide](docs/voicestudio.md) | [VoiceStudio](https://github.com/debpalash/VoiceStudio) / [Official image](https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio) |
+| VoiceStudio (unofficial) | Local AI voice generation, transcription and dubbing with NVIDIA, CPU and AMD ROCm variants. | [NVIDIA](templates/voicestudio.xml) · [CPU](templates/voicestudio-cpu.xml) · [ROCm](templates/voicestudio-rocm.xml) | [README](voicestudio/README.md) · [Install guide](docs/voicestudio.md) | [VoiceStudio](https://github.com/debpalash/VoiceStudio) / [Official image](https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio) |
 | HuggingFace Model Downloader | Browser-based downloader and cache manager for Hugging Face models and datasets, including GGUF filtering, resumable downloads, gated repositories and plain-file exports. | [`templates/huggingface-model-downloader.xml`](templates/huggingface-model-downloader.xml) | [`docs/huggingface-model-downloader.md`](docs/huggingface-model-downloader.md) | [`bodaay/HuggingFaceModelDownloader`](https://github.com/bodaay/HuggingFaceModelDownloader) / [`ghcr.io/bodaay/huggingfacemodeldownloader`](https://github.com/bodaay/HuggingFaceModelDownloader/pkgs/container/huggingfacemodeldownloader) |
 | AMA-Unraid | Unraid-focused Automated Music Archiver fork with embedded Bambanah Deemix Direct, synced lyrics fallback, ReplayGain, Plex/Roon metadata cleanup, high-quality album art, optional MusicBrainz enrichment, and optional Lidarr/Plex integration. | [`templates/ama-unraid.xml`](templates/ama-unraid.xml) | [`crywolf203/ama-unraid`](https://github.com/crywolf203/ama-unraid) | [`ghcr.io/crywolf203/ama-unraid:latest`](https://github.com/crywolf203/ama-unraid/pkgs/container/ama-unraid) |
 | LRCGET | Browser-accessible Unraid wrapper for LRCGET, a tool for downloading synced `.lrc` lyrics for offline music libraries. Includes WebUI audio support with `WEB_AUDIO=1`. | [`templates/lrcget.xml`](templates/lrcget.xml) | See the container README | [`tranxuanthang/lrcget`](https://github.com/tranxuanthang/lrcget) / [`crywolf203/lrcget-unraid`](https://github.com/crywolf203/lrcget-unraid) |
@@ -312,7 +312,7 @@ Important fields include:
 
 ### VoiceStudio
 
-These unofficial community-maintained templates use the official `ghcr.io/debpalash/voicestudio:stable` image or `:stable-rocm` for AMD. Choose one hardware variant, set a random API key, and persist the application data directory. The default WebUI port is 3900. See the [VoiceStudio guide](docs/voicestudio.md) for settings, Compose and CLI examples.
+These unofficial community-maintained templates use the official `ghcr.io/debpalash/voicestudio:stable` image or `:stable-rocm` for AMD. Choose one hardware variant, set a random API key, and persist the application data directory. The default WebUI port is 3900. See the [VoiceStudio README](voicestudio/README.md) for project badges and the [installation guide](docs/voicestudio.md) for settings, Compose and CLI examples.
 
 ### AMA-Unraid
 
