@@ -2,7 +2,7 @@
 
 HuggingFace Model Downloader is a browser-based and command-line tool for downloading AI models and datasets from [Hugging Face](https://huggingface.co). It can inspect a repository before downloading, select individual GGUF quantizations, resume interrupted downloads, verify files, manage the standard Hugging Face cache and export ordinary model files for other applications.
 
-This Unraid template runs the upstream `ghcr.io/bodaay/huggingfacemodeldownloader:latest` image directly. There is no custom wrapper image or separately maintained application fork.
+This Unraid template runs the upstream `ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest` image directly. There is no custom wrapper image or separately maintained application fork.
 
 ## What it does
 
@@ -109,6 +109,7 @@ serve --export-dir=/exports
 |---|---|---|---|
 | `HF_TOKEN` | Hugging Face Token | `hf_xxxxxxxxx` | Authenticates private and gated downloads |
 | `HF_HUB_DOWNLOAD_TIMEOUT` | Download Timeout | `30` | Increases the timeout for slow or unreliable downloads |
+| `FIX_PERMISSIONS` | Repair Existing Permissions | `false` | Set `true` for one start only to recursively repair older files, then return it to `false` |
 | `HTTP_PROXY` | HTTP Proxy | `http://proxy:8080` | Routes HTTP requests through a proxy |
 | `HTTPS_PROXY` | HTTPS Proxy | `http://proxy:8080` | Routes HTTPS requests through a proxy |
 | `NO_PROXY` | Proxy Bypass | `localhost,127.0.0.1,10.0.0.0/8` | Bypasses the proxy for selected destinations |
@@ -139,7 +140,7 @@ Create the host directories first and ensure UID `1000` can write to them. Save 
 ```yaml
 services:
   huggingface-model-downloader:
-    image: ghcr.io/bodaay/huggingfacemodeldownloader:latest
+    image: ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest
     container_name: huggingface-model-downloader
     restart: unless-stopped
     ports:
@@ -191,7 +192,7 @@ docker run -d \
   -e HF_HUB_DOWNLOAD_TIMEOUT=30 \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
   -v /mnt/ai_models/exports:/exports \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   serve --port 8080 --export-dir /exports
 ```
 
@@ -208,7 +209,7 @@ docker run -d \
   -e HF_HUB_DOWNLOAD_TIMEOUT=30 \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
   -v /mnt/ai_models/exports:/exports \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   serve --port 8080 --export-dir /exports
 ```
 
@@ -218,7 +219,7 @@ docker run -d \
 docker run --rm \
   -e HF_TOKEN \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   analyze bartowski/Qwen2.5-7B-Instruct-GGUF
 ```
 
@@ -231,7 +232,7 @@ docker run --rm \
   -e HF_TOKEN \
   -e HF_HUB_DOWNLOAD_TIMEOUT=30 \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   download owner/repository
 ```
 
@@ -244,7 +245,7 @@ docker run --rm \
   -e HF_TOKEN \
   -e HF_HUB_DOWNLOAD_TIMEOUT=30 \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   download owner/model-GGUF:q4_k_m
 ```
 
@@ -254,7 +255,7 @@ docker run --rm \
 docker run --rm \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
   -v /mnt/ai_models/exports:/exports \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   export owner/model-GGUF /exports/owner/model-GGUF
 ```
 
@@ -263,7 +264,7 @@ docker run --rm \
 ```bash
 docker run --rm \
   -v /mnt/ai_models/huggingface:/home/hfdownloader/.cache/huggingface \
-  ghcr.io/bodaay/huggingfacemodeldownloader:latest \
+  ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest \
   list
 ```
 
@@ -286,16 +287,16 @@ Use **Export as real files** when:
 
 ## Permissions
 
-The upstream container runs as UID `1000`. Both mapped host directories must be writable by UID `1000`.
+The Unraid wrapper handles normal first-start permissions automatically:
 
-If the WebUI opens but a download reports `permission denied`:
+1. It starts briefly as root.
+2. It creates the cache and export directories.
+3. It assigns only the required directories to UID/GID `1000:1000`.
+4. It starts the unchanged upstream downloader as UID/GID `1000:1000`.
 
-1. Confirm the failing path is one of the two mapped model directories.
-2. Inspect that directory's owner and permissions from the Unraid terminal.
-3. Grant UID `1000` write access to only the required directories.
-4. Restart the container and retry.
+The application does not remain running as root.
 
-Avoid recursively changing ownership or permissions on the entire storage pool. Limit changes to the exact Hugging Face and export directories.
+If model files were previously created with incorrect ownership, set `FIX_PERMISSIONS=true` for one start. After initialization, change it back to `false`. Recursive repair can take time on a large model cache.
 
 ## Security
 
@@ -316,7 +317,7 @@ The upstream server also supports `--auth-user` and `--auth-pass` arguments. The
 Open the **Docker** tab and select **Check for Updates**. The template follows:
 
 ```text
-ghcr.io/bodaay/huggingfacemodeldownloader:latest
+ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest
 ```
 
 Updating the image does not remove models because both storage locations are bind-mounted outside the container.
@@ -331,7 +332,7 @@ docker compose up -d
 ### Docker CLI
 
 ```bash
-docker pull ghcr.io/bodaay/huggingfacemodeldownloader:latest
+docker pull ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest
 docker stop huggingface-model-downloader
 docker rm huggingface-model-downloader
 ```
@@ -369,6 +370,7 @@ Increase `HF_HUB_DOWNLOAD_TIMEOUT`. Proxy users should also verify `HTTP_PROXY`,
 ## Upstream project and support
 
 - Upstream application: [bodaay/HuggingFaceModelDownloader](https://github.com/bodaay/HuggingFaceModelDownloader)
+- Unraid wrapper: [crywolf203/huggingface-model-downloader-unraid](https://github.com/crywolf203/huggingface-model-downloader-unraid)
 - Upstream container: [ghcr.io/bodaay/huggingfacemodeldownloader](https://github.com/bodaay/HuggingFaceModelDownloader/pkgs/container/huggingfacemodeldownloader)
 - Unraid template: [huggingface-model-downloader.xml](../templates/huggingface-model-downloader.xml)
 - Unraid template issues: [crywolf203/unraid-templates issues](https://github.com/crywolf203/unraid-templates/issues)
