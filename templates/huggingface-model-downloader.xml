@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>HuggingFace-Model-Downloader</Name>
-  <Repository>ghcr.io/bodaay/huggingfacemodeldownloader:latest</Repository>
-  <Registry>https://github.com/bodaay/HuggingFaceModelDownloader/pkgs/container/huggingfacemodeldownloader</Registry>
+  <Repository>ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest</Repository>
+  <Registry>https://github.com/crywolf203/huggingface-model-downloader-unraid/pkgs/container/huggingface-model-downloader-unraid</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/crywolf203/unraid-templates/issues</Support>
-  <Project>https://github.com/bodaay/HuggingFaceModelDownloader</Project>
-  <Overview>Download, analyze, organize, verify and export AI models or datasets from Hugging Face through a browser. Supports GGUF quantization filtering, resumable downloads, gated repositories, the standard Hugging Face cache layout and plain-file exports.</Overview>
-  <Requires>The upstream image runs as UID 1000. Ensure both host folders are writable by UID 1000. Accept gated-model licenses on Hugging Face before downloading them. Keep this WebUI on a trusted LAN unless you add authentication or a properly secured reverse proxy.</Requires>
+  <Support>https://github.com/crywolf203/huggingface-model-downloader-unraid/issues</Support>
+  <Project>https://github.com/crywolf203/huggingface-model-downloader-unraid</Project>
+  <Overview>Unofficial Unraid wrapper for the upstream HuggingFace Model Downloader. Download, analyze, organize, verify and export AI models or datasets through a browser. The wrapper automatically prepares new Unraid folders, then runs the unchanged upstream application as its non-root user.</Overview>
+  <Requires>Accept gated-model licenses on Hugging Face before downloading them. Keep this WebUI on a trusted LAN unless you add authentication or a properly secured reverse proxy. Normal first-start permissions are automatic.</Requires>
   <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/templates/huggingface-model-downloader.xml</TemplateURL>
@@ -19,10 +19,11 @@
   <Config Name="Hugging Face Cache" Target="/home/hfdownloader/.cache/huggingface" Default="/mnt/ai_models/huggingface" Mode="rw" Description="Persistent standard Hugging Face cache plus the human-readable models view. Back this folder up if desired." Type="Path" Display="always" Required="true" Mask="false">/mnt/ai_models/huggingface</Config>
   <Config Name="Plain-file Exports" Target="/exports" Default="/mnt/ai_models/exports" Mode="rw" Description="Destination for real-file exports used by llama.cpp, LM Studio, Ollama imports or SMB/NFS sharing." Type="Path" Display="always" Required="true" Mask="false">/mnt/ai_models/exports</Config>
   <Config Name="Hugging Face Token" Target="HF_TOKEN" Default="" Mode="" Description="Optional read token for private or gated repositories. First accept the model license on Hugging Face. Treat this value as a secret." Type="Variable" Display="always-hide" Required="false" Mask="true"></Config>
+  <Config Name="Repair Existing Permissions" Target="FIX_PERMISSIONS" Default="false" Mode="" Description="Normally leave false. Set true for one start only when existing model files have incorrect ownership, then return it to false. Recursive repair can take time." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
   <Config Name="Download Timeout" Target="HF_HUB_DOWNLOAD_TIMEOUT" Default="30" Mode="" Description="Timeout in seconds for individual Hugging Face download requests. Increase for slow or unreliable connections." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
   <Config Name="HTTP Proxy" Target="HTTP_PROXY" Default="" Mode="" Description="Optional HTTP proxy URL." Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="HTTPS Proxy" Target="HTTPS_PROXY" Default="" Mode="" Description="Optional HTTPS proxy URL." Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="Proxy Bypass" Target="NO_PROXY" Default="localhost,127.0.0.1" Mode="" Description="Optional comma-separated hosts, domains or networks that bypass the proxy." Type="Variable" Display="advanced" Required="false" Mask="false">localhost,127.0.0.1</Config>
-  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
-  <Date>2026-12-21</Date>
+  <Changes>2026-12-22: Switched to the Unraid wrapper for automatic first-start folder permissions.</Changes>
+  <Date>2026-12-22</Date>
 </Container>
