@@ -100,7 +100,7 @@ Read-only access prevents an inference container from accidentally modifying the
 The template starts the upstream application with:
 
 ```text
-serve --port 8080 --export-dir /exports
+serve --export-dir=/exports
 ```
 
 ## Environment variables
