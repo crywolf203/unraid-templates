@@ -17,7 +17,7 @@
   <Category>Network:Management</Category>
   <WebUI>https://[IP]:[PORT:443]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/templates/mikrotik-manager.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/main/frontend/public/favicon.svg</Icon>
+  <Icon>https://raw.githubusercontent.com/crywolf203/unraid-templates/main/mikrotik-manager-icon.png</Icon>
   <ExtraParams>--stop-timeout=45</ExtraParams>
   <Config Name="WebUI HTTPS" Target="443" Default="19443" Mode="tcp" Description="Choose a free TCP port and match it in Browser origin." Type="Port" Display="always" Required="true" Mask="false">19443</Config>
   <Config Name="Browser origin" Target="CORS_ORIGIN" Default="" Mode="" Description="Example https://192.168.1.10:19443 — replace the IP and match WebUI HTTPS. Omit the trailing slash." Type="Variable" Display="always" Required="true" Mask="false"></Config>
