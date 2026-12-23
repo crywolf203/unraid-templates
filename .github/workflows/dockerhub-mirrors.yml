@@ -1,11 +1,16 @@
 name: Publish Docker Hub mirrors
 on:
+  schedule:
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       namespace:
         description: Docker Hub namespace owned by the supplied credentials
         required: true
         default: crywolf203
+concurrency:
+  group: dockerhub-mirrors
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -24,12 +29,19 @@ jobs:
           printf '%s' "$HUB_TOKEN" | skopeo login --username "$HUB_USER" --password-stdin docker.io
       - name: Mirror images and update templates
         env:
-          HUB_NAMESPACE: ${{ inputs.namespace }}
+          HUB_NAMESPACE: ${{ inputs.namespace || vars.DOCKERHUB_NAMESPACE || 'crywolf203' }}
         run: |
           set -euo pipefail
           [[ "$HUB_NAMESPACE" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || exit 1
           while read -r template source target; do
-            skopeo copy --all "docker://$source" "docker://docker.io/$HUB_NAMESPACE/$target:latest"
+            destination="docker.io/$HUB_NAMESPACE/$target:latest"
+            source_digest=$(skopeo inspect --raw "docker://$source" | sha256sum | cut -d\  -f1)
+            destination_digest=$(skopeo inspect --raw "docker://$destination" 2>/dev/null | sha256sum | cut -d\  -f1 || true)
+            if [[ "$source_digest" != "$destination_digest" ]]; then
+              skopeo copy --all "docker://$source" "docker://$destination"
+            else
+              echo "$target is already current"
+            fi
           done <<'IMAGES'
           ama-unraid ghcr.io/crywolf203/ama-unraid:latest ama-unraid
           lrcget ghcr.io/crywolf203/lrcget-unraid:latest lrcget-unraid
@@ -50,6 +62,8 @@ jobs:
           ]:
               path = pathlib.Path("templates") / (name + ".xml")
               text = path.read_text()
+              if f"<Repository>{namespace}/{image}:latest</Repository>" in text and f"<Registry>https://hub.docker.com/r/{namespace}/{image}</Registry>" in text:
+                  continue
               for tag, value in {
                   "Repository": f"{namespace}/{image}:latest",
                   "Registry": f"https://hub.docker.com/r/{namespace}/{image}",
