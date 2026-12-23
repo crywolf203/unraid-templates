@@ -1,0 +1,38 @@
+{
+  "ama-unraid": [
+    "ghcr.io/crywolf203/ama-unraid:latest",
+    "ama-unraid"
+  ],
+  "lrcget": [
+    "ghcr.io/crywolf203/lrcget-unraid:latest",
+    "lrcget-unraid"
+  ],
+  "mikrotik-manager": [
+    "ghcr.io/crywolf203/mikrotik-manager-unraid:latest",
+    "mikrotik-manager-unraid"
+  ],
+  "iptvboss": [
+    "ghcr.io/groenator/iptvboss-docker:latest",
+    "iptvboss-docker"
+  ],
+  "imessage-archive": [
+    "ghcr.io/crywolf203/imessage-archive:latest",
+    "imessage-archive"
+  ],
+  "huggingface-model-downloader": [
+    "ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest",
+    "huggingface-model-downloader-unraid"
+  ],
+  "voicestudio": [
+    "ghcr.io/debpalash/voicestudio:stable",
+    "voicestudio"
+  ],
+  "voicestudio-cpu": [
+    "ghcr.io/debpalash/voicestudio:stable",
+    "voicestudio"
+  ],
+  "voicestudio-rocm": [
+    "ghcr.io/debpalash/voicestudio:stable-rocm",
+    "voicestudio-rocm"
+  ]
+}
