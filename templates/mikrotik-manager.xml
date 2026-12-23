@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>MikroTik-Manager</Name>
-  <Repository>ghcr.io/crywolf203/mikrotik-manager-unraid:latest</Repository>
-  <Registry>https://github.com/users/crywolf203/packages/container/package/mikrotik-manager-unraid</Registry>
+  <Repository>crywolf203/mikrotik-manager-unraid:latest</Repository>
+  <Registry>https://hub.docker.com/r/crywolf203/mikrotik-manager-unraid</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
@@ -23,6 +23,6 @@
   <Config Name="Browser origin" Target="CORS_ORIGIN" Default="" Mode="" Description="Example https://192.168.1.10:19443 — replace the IP and match WebUI HTTPS. Omit the trailing slash." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/mikrotik-manager-aio" Mode="rw" Description="Keep on one pool. Choose a new folder for beta, e.g. /mnt/user/appdata/mikrotik-manager-beta." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mikrotik-manager-aio</Config>
   <Config Name="NetFlow UDP" Target="2055" Default="12056" Mode="udp" Description="Optional flow receiver. Remove this mapping if unused." Type="Port" Display="advanced" Required="false" Mask="false">12056</Config>
-  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
-  <Date>2026-12-21</Date>
+  <Changes>2026-12-23: Use Docker Hub mirror for image update metadata.</Changes>
+  <Date>2026-12-23</Date>
 </Container>
