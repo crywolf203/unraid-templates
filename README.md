@@ -153,6 +153,16 @@ When updating a template, avoid removing these fields unless there is a specific
 
 ---
 
+### Automatic Docker Hub mirrors
+
+The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks the configured GHCR images daily at 06:17 UTC and copies changed images to Docker Hub. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged.
+
+The repository needs the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets. Set the optional `DOCKERHUB_NAMESPACE` repository variable if the destination namespace differs from `crywolf203`. The token must have write access to that namespace. Mirror only images whose licenses permit redistribution.
+
+The [date compatibility check](.github/workflows/check-ca-update-dates.yml) flags new or changed image references that may show Unknown in Community Applications. Prefer published Docker Hub latest images. For intentional exceptions, add `<!-- ca-update-date: external-registry -->` to the XML and document the reason. Existing references are left alone.
+
+When adding a GHCR-backed template, add its source, destination and template mapping to the mirror workflow if you want automatic mirroring. A passing check does not guarantee that Community Applications has indexed the image or displays a date.
+
 ## Repository Structure
 
 ```text
