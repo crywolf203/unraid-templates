@@ -1,0 +1,70 @@
+name: Publish Docker Hub mirrors
+on:
+  workflow_dispatch:
+    inputs:
+      namespace:
+        description: Docker Hub namespace owned by the supplied credentials
+        required: true
+        default: crywolf203
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Skopeo
+        run: sudo apt-get update && sudo apt-get install -y skopeo
+      - name: Log in to Docker Hub
+        env:
+          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          test -n "$HUB_USER" && test -n "$HUB_TOKEN"
+          printf '%s' "$HUB_TOKEN" | skopeo login --username "$HUB_USER" --password-stdin docker.io
+      - name: Mirror images and update templates
+        env:
+          HUB_NAMESPACE: ${{ inputs.namespace }}
+        run: |
+          set -euo pipefail
+          [[ "$HUB_NAMESPACE" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || exit 1
+          while read -r template source target; do
+            skopeo copy --all "docker://$source" "docker://docker.io/$HUB_NAMESPACE/$target:latest"
+          done <<'IMAGES'
+          ama-unraid ghcr.io/crywolf203/ama-unraid:latest ama-unraid
+          lrcget ghcr.io/crywolf203/lrcget-unraid:latest lrcget-unraid
+          mikrotik-manager ghcr.io/crywolf203/mikrotik-manager-unraid:latest mikrotik-manager-unraid
+          iptvboss ghcr.io/groenator/iptvboss-docker:latest iptvboss-docker
+          IMAGES
+          python3 - <<'PYTHON'
+          import os, pathlib, re, datetime
+          namespace = os.environ["HUB_NAMESPACE"]
+          date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          for name, image in [
+              ("ama-unraid", "ama-unraid"),
+              ("lrcget", "lrcget-unraid"),
+              ("mikrotik-manager", "mikrotik-manager-unraid"),
+              ("iptvboss", "iptvboss-docker"),
+          ]:
+              path = pathlib.Path("templates") / (name + ".xml")
+              text = path.read_text()
+              for tag, value in {
+                  "Repository": f"{namespace}/{image}:latest",
+                  "Registry": f"https://hub.docker.com/r/{namespace}/{image}",
+                  "Date": date,
+                  "Changes": f"{date}: Use Docker Hub mirror for image update metadata.",
+              }.items():
+                  text, count = re.subn(rf"<{tag}>[^<]*</{tag}>", lambda _: f"<{tag}>{value}</{tag}>", text)
+                  if count != 1:
+                      raise ValueError(f"{path}: expected one {tag}, found {count}")
+              path.write_text(text)
+          PYTHON
+      - name: Commit verified image references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add templates/ama-unraid.xml templates/lrcget.xml templates/mikrotik-manager.xml templates/iptvboss.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Use published Docker Hub mirrors in Unraid templates"
+            git push
+          fi
