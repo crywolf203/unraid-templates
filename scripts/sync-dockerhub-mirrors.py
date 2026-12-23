@@ -42,7 +42,10 @@ plans = []
 errors = []
 for name, path in sorted(templates.items()):
     xml = path.read_text(encoding="utf-8")
-    root = ET.fromstring(xml)
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError as exc:
+        raise ValueError(f"Invalid XML in {path}: {exc}") from exc
     ref = (root.findtext("Repository") or "").strip()
     if name in mappings:
         source, target = mappings[name]
@@ -64,6 +67,7 @@ for _, _, source, target in plans:
     if target in synced:
         continue
     destination = f"docker.io/{namespace}/{target}:latest"
+    print(f"Checking {target}", flush=True)
     if digest(source) != digest(destination, optional=True):
         subprocess.run(["skopeo", "copy", "--all", "docker://" + source,
                         "docker://" + destination], check=True)
