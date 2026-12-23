@@ -1,5 +1,11 @@
 name: Publish Docker Hub mirrors
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dockerhub-mirrors.yml'
+      - 'scripts/dockerhub-mirrors.json'
+      - 'scripts/sync-dockerhub-mirrors.py'
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
