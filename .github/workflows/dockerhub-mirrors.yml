@@ -35,8 +35,8 @@ jobs:
           [[ "$HUB_NAMESPACE" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || exit 1
           while read -r template source target; do
             destination="docker.io/$HUB_NAMESPACE/$target:latest"
-            source_digest=$(skopeo inspect --raw "docker://$source" | sha256sum | cut -d\  -f1)
-            destination_digest=$(skopeo inspect --raw "docker://$destination" 2>/dev/null | sha256sum | cut -d\  -f1 || true)
+            source_digest=$(skopeo inspect --raw "docker://$source" | sha256sum | awk '{print $1}')
+            destination_digest=$(skopeo inspect --raw "docker://$destination" 2>/dev/null | sha256sum | awk '{print $1}' || true)
             if [[ "$source_digest" != "$destination_digest" ]]; then
               skopeo copy --all "docker://$source" "docker://$destination"
             else
