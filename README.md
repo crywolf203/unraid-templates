@@ -155,7 +155,7 @@ When updating a template, avoid removing these fields unless there is a specific
 
 ### Automatic Docker Hub mirrors
 
-The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks the configured GHCR images daily at 06:17 UTC and copies changed images to Docker Hub. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged.
+The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks all templates daily at 06:17 UTC. The [mirror mappings](scripts/dockerhub-mirrors.json) cover GHCR-backed templates, and Docker Hub latest images need no mirror. VoiceStudio NVIDIA and CPU share one mirror. ROCm uses a separate mirror. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged.
 
 The repository needs the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets. Set the optional `DOCKERHUB_NAMESPACE` repository variable if the destination namespace differs from `crywolf203`. The token must have write access to that namespace. Mirror only images whose licenses permit redistribution.
 
@@ -324,7 +324,7 @@ Important fields include:
 
 ### VoiceStudio
 
-These unofficial community-maintained templates use the official `ghcr.io/debpalash/voicestudio:stable` image or `:stable-rocm` for AMD. Choose one hardware variant, set a random API key, and persist the application data directory. The default WebUI port is 3900. See the [VoiceStudio README](voicestudio/README.md) for project badges and the [installation guide](docs/voicestudio.md) for settings, Compose and CLI examples.
+These unofficial community-maintained templates use Docker Hub mirrors of the official `ghcr.io/debpalash/voicestudio:stable` image or `:stable-rocm` for AMD. Choose one hardware variant, set a random API key, and persist the application data directory. The default WebUI port is 3900. See the [VoiceStudio README](voicestudio/README.md) for project badges and the [installation guide](docs/voicestudio.md) for settings, Compose and CLI examples.
 
 ### AMA-Unraid
 
