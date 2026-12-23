@@ -1,0 +1,31 @@
+name: Check Community Applications update dates
+on:
+  pull_request:
+    paths:
+      - 'templates/**'
+      - 'scripts/check-ca-update-dates.py'
+      - '.github/workflows/check-ca-update-dates.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'templates/**'
+      - 'scripts/check-ca-update-dates.py'
+      - '.github/workflows/check-ca-update-dates.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check changed image references
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            echo "No previous commit available"
+            exit 0
+          fi
+          python3 scripts/check-ca-update-dates.py "$BASE"
