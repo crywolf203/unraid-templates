@@ -35,6 +35,7 @@ jobs:
           lrcget ghcr.io/crywolf203/lrcget-unraid:latest lrcget-unraid
           mikrotik-manager ghcr.io/crywolf203/mikrotik-manager-unraid:latest mikrotik-manager-unraid
           iptvboss ghcr.io/groenator/iptvboss-docker:latest iptvboss-docker
+          imessage-archive ghcr.io/crywolf203/imessage-archive:latest imessage-archive
           IMAGES
           python3 - <<'PYTHON'
           import os, pathlib, re, datetime
@@ -45,6 +46,7 @@ jobs:
               ("lrcget", "lrcget-unraid"),
               ("mikrotik-manager", "mikrotik-manager-unraid"),
               ("iptvboss", "iptvboss-docker"),
+              ("imessage-archive", "imessage-archive"),
           ]:
               path = pathlib.Path("templates") / (name + ".xml")
               text = path.read_text()
@@ -63,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add templates/ama-unraid.xml templates/lrcget.xml templates/mikrotik-manager.xml templates/iptvboss.xml
+          git add templates/ama-unraid.xml templates/lrcget.xml templates/mikrotik-manager.xml templates/iptvboss.xml templates/imessage-archive.xml
           if ! git diff --cached --quiet; then
             git commit -m "Use published Docker Hub mirrors in Unraid templates"
             git push
