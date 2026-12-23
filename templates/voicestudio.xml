@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Container version="2">
   <Name>VoiceStudio-NVIDIA</Name>
-  <Repository>ghcr.io/debpalash/voicestudio:stable</Repository>
-  <Registry>https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio</Registry>
+  <Repository>crywolf203/voicestudio:latest</Repository>
+  <Registry>https://hub.docker.com/r/crywolf203/voicestudio</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
@@ -23,6 +23,6 @@
   <Config Name="Disable analytics" Target="OMNIVOICE_ANALYTICS_DISABLED" Default="1" Description="Set to 1 to disable optional analytics." Type="Variable" Display="always" Required="false" Mask="false">1</Config>
   <Config Name="NVIDIA GPU UUID" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Description="Use all or a specific GPU UUID from nvidia-smi." Type="Variable" Display="always" Required="false" Mask="false">all</Config>
   <Config Name="NVIDIA driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Description="Capabilities for CUDA inference." Type="Variable" Display="always" Required="false" Mask="false">compute,utility</Config>
-  <Changes>2026-12-21: Added Community Applications template update metadata.</Changes>
-  <Date>2026-12-21</Date>
+  <Changes>2026-12-23: Use Docker Hub mirror for image update metadata.</Changes>
+  <Date>2026-12-23</Date>
 </Container>

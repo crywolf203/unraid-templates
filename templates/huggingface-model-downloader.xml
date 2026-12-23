@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>HuggingFace-Model-Downloader</Name>
-  <Repository>ghcr.io/crywolf203/huggingface-model-downloader-unraid:latest</Repository>
-  <Registry>https://github.com/crywolf203/huggingface-model-downloader-unraid/pkgs/container/huggingface-model-downloader-unraid</Registry>
+  <Repository>crywolf203/huggingface-model-downloader-unraid:latest</Repository>
+  <Registry>https://hub.docker.com/r/crywolf203/huggingface-model-downloader-unraid</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
@@ -24,6 +24,6 @@
   <Config Name="HTTP Proxy" Target="HTTP_PROXY" Default="" Mode="" Description="Optional HTTP proxy URL." Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="HTTPS Proxy" Target="HTTPS_PROXY" Default="" Mode="" Description="Optional HTTPS proxy URL." Type="Variable" Display="advanced-hide" Required="false" Mask="false"></Config>
   <Config Name="Proxy Bypass" Target="NO_PROXY" Default="localhost,127.0.0.1" Mode="" Description="Optional comma-separated hosts, domains or networks that bypass the proxy." Type="Variable" Display="advanced" Required="false" Mask="false">localhost,127.0.0.1</Config>
-  <Changes>2026-12-22: Switched to the Unraid wrapper for automatic first-start folder permissions.</Changes>
-  <Date>2026-12-22</Date>
+  <Changes>2026-12-23: Use Docker Hub mirror for image update metadata.</Changes>
+  <Date>2026-12-23</Date>
 </Container>
