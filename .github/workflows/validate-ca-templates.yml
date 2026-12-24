@@ -1,0 +1,26 @@
+name: Validate Community Applications
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Validate CA templates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate XML and catalog metadata
+        run: python3 scripts/validate-ca-templates.py
+  remote:
+    name: Verify CA image availability
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify external icons and Docker manifests
+        run: python3 scripts/validate-ca-templates.py --check-remote

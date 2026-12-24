@@ -155,13 +155,21 @@ When updating a template, avoid removing these fields unless there is a specific
 
 ### Automatic Docker Hub mirrors
 
-The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks all templates daily at 06:17 UTC. The [mirror mappings](scripts/dockerhub-mirrors.json) cover GHCR-backed templates, and Docker Hub latest images need no mirror. VoiceStudio NVIDIA and CPU share one mirror. ROCm uses a separate mirror. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged.
+The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks all templates daily at 06:17 UTC. The [mirror mappings](scripts/dockerhub-mirrors.json) cover GHCR-backed templates, and Docker Hub latest images need no mirror. VoiceStudio NVIDIA and CPU share one mirror. ROCm uses a separate mirror. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged. Daily image publication remains automatic. If a mirror requires changing an XML image reference, the workflow validates the templates and pushes a separate branch with a pull request link in its run summary; merge that branch after the required CA checks pass instead of pushing unchecked metadata directly to main.
 
 The repository needs the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets. Set the optional `DOCKERHUB_NAMESPACE` repository variable if the destination namespace differs from `crywolf203`. The token must have write access to that namespace. Mirror only images whose licenses permit redistribution.
 
 The [date compatibility check](.github/workflows/check-ca-update-dates.yml) flags new or changed image references that may show Unknown in Community Applications. Prefer published Docker Hub latest images. For intentional exceptions, add `<!-- ca-update-date: external-registry -->` to the XML and document the reason. Existing references are left alone.
 
 When adding a GHCR-backed template, add its source, destination and template mapping to the mirror workflow if you want automatic mirroring. A passing check does not guarantee that Community Applications has indexed the image or displays a date.
+
+### Community Applications validation
+
+Every pull request and update to main runs [template validation](.github/workflows/validate-ca-templates.yml) against all current templates and the repository profile, with daily availability checks. It checks XML syntax, required listing metadata, unique container names, supported categories, approved image hosts, repository icons, external icons and public Docker manifests (without downloading container layers). A failed check means the template needs attention before publishing; transient registry failures can be retried.
+
+Run locally with `python3 scripts/validate-ca-templates.py`. With Docker Buildx installed and public registries reachable, add `--check-remote` to check external icons and image manifests. XML URLs containing ampersands must use `&amp;`.
+
+After merging a template change, check the [Community Applications submission portal](https://ca.unraid.net/submit/) and validate/scan the existing repository. Listing changes appear once Community Applications processes the feed; a valid GitHub template alone does not guarantee a live listing.
 
 ## Repository Structure
 
@@ -624,7 +632,7 @@ When adding a new Unraid template later, the expected process is:
 5. Add a guide under `docs/` if the app needs extra Unraid-specific explanation.
 6. Document paths, ports, variables, WebUI behavior, audio behavior, cron behavior, update behavior, and any extra parameters.
 7. Include `Repository`, `Registry`, `Support`, `Project`, `TemplateURL`, and `Icon` metadata where applicable.
-8. Submit or refresh the Community Applications repository.
+8. Verify that the template validation checks pass; validate and scan the existing repository in Community Applications.
 9. Maintain the template if app behavior changes.
 
 Example future structure:
