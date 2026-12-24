@@ -37,12 +37,17 @@ jobs:
         env:
           HUB_NAMESPACE: ${{ inputs.namespace || vars.DOCKERHUB_NAMESPACE || 'crywolf203' }}
         run: python3 scripts/sync-dockerhub-mirrors.py
-      - name: Commit verified image references
+      - name: Validate synchronized templates
+        run: python3 scripts/validate-ca-templates.py
+      - name: Stage verified reference changes for a pull request
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add templates/
           if ! git diff --cached --quiet; then
+            branch="automation/dockerhub-mirror-refs-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            git switch -c "$branch"
             git commit -m "Use published Docker Hub mirrors in Unraid templates"
-            git push
+            git push --set-upstream origin "$branch"
+            echo "Docker images are published. [Open a pull request to update template references](https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1)." >> "$GITHUB_STEP_SUMMARY"
           fi
