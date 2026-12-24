@@ -155,7 +155,7 @@ When updating a template, avoid removing these fields unless there is a specific
 
 ### Automatic Docker Hub mirrors
 
-The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks all templates daily at 06:17 UTC. The [mirror mappings](scripts/dockerhub-mirrors.json) cover GHCR-backed templates, and Docker Hub latest images need no mirror. VoiceStudio NVIDIA and CPU share one mirror. ROCm uses a separate mirror. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged.
+The [mirror workflow](.github/workflows/dockerhub-mirrors.yml) checks all templates daily at 06:17 UTC. The [mirror mappings](scripts/dockerhub-mirrors.json) cover GHCR-backed templates, and Docker Hub latest images need no mirror. VoiceStudio NVIDIA and CPU share one mirror. ROCm uses a separate mirror. It can also be run manually from Actions. The workflow preserves template dates when the image references are unchanged. Daily image publication remains automatic. If a mirror requires changing an XML image reference, the workflow validates the templates and pushes a separate branch with a pull request link in its run summary; merge that branch after the required CA checks pass instead of pushing unchecked metadata directly to main.
 
 The repository needs the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets. Set the optional `DOCKERHUB_NAMESPACE` repository variable if the destination namespace differs from `crywolf203`. The token must have write access to that namespace. Mirror only images whose licenses permit redistribution.
 
