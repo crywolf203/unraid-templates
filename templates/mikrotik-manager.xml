@@ -12,6 +12,8 @@
   <Requires>Use bridge networking on x86-64. Set Browser origin to your exact HTTPS address and port. Use a dedicated appdata folder for each installation. Change admin/admin immediately.</Requires>
   <Branch>
     <Tag>beta</Tag>
+    <Repository>ghcr.io/crywolf203/mikrotik-manager-unraid:beta</Repository>
+    <Registry>https://github.com/crywolf203/mikrotik-manager-unraid/pkgs/container/mikrotik-manager-unraid</Registry>
     <TagDescription>Upstream preview with read-only SwOS monitoring via SNMP. Use separate appdata. Do not downgrade a beta database.</TagDescription>
   </Branch>
   <Category>Network:Management</Category>
@@ -23,6 +25,6 @@
   <Config Name="Browser origin" Target="CORS_ORIGIN" Default="" Mode="" Description="Example https://192.168.1.10:19443 — replace the IP and match WebUI HTTPS. Omit the trailing slash." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/mikrotik-manager-aio" Mode="rw" Description="Keep on one pool. Choose a new folder for beta, e.g. /mnt/user/appdata/mikrotik-manager-beta." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mikrotik-manager-aio</Config>
   <Config Name="NetFlow UDP" Target="2055" Default="12056" Mode="udp" Description="Optional flow receiver. Remove this mapping if unused." Type="Port" Display="advanced" Required="false" Mask="false">12056</Config>
-  <Changes>2026-12-23: Use Docker Hub mirror for image update metadata.</Changes>
+  <Changes>2026-12-23: Retain the stable Docker Hub mirror; use the published GHCR beta image for the optional beta branch.</Changes>
   <Date>2026-12-23</Date>
 </Container>
